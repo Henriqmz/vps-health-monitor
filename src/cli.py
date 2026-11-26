@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .monitor import collect_health_report
+from .server import run_studio
 
 
 def main() -> None:
@@ -12,7 +13,13 @@ def main() -> None:
     parser.add_argument("--demo", action="store_true", help="Executa em modo demonstração multiplataforma")
     parser.add_argument("--json", action="store_true", help="Imprime saída em JSON estruturado")
     parser.add_argument("--scan-dir", default=".", help="Diretório base para auditoria de pastas")
+    parser.add_argument("--serve", action="store_true", help="Inicia o console web de monitoramento")
+    parser.add_argument("--port", type=int, default=8027, help="Porta do console web (padrão: 8027)")
     args = parser.parse_args()
+
+    if args.serve:
+        run_studio(scan_dir=Path(args.scan_dir), port=args.port)
+        return
 
     report = collect_health_report(scan_dir=Path(args.scan_dir), demo=args.demo)
     if args.json:

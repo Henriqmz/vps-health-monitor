@@ -1,6 +1,8 @@
 # VPS Health Monitor & Disk Auditor
 
-Utilitário leve em Python (zero dependências externas) para monitoramento de servidores Linux/VPS e estações locais: verifica **espaço em disco, ranking das maiores pastas em GB, status de serviços `systemd`** e exporta o relatório tanto para terminal formatado quanto em **JSON** (ideal para integrações ou alertas).
+![Interface VPS Health Monitor](docs/preview.png)
+
+Utilitário leve em Python (zero dependências externas, com **Console Web em `--serve`** e CLI) para monitoramento de servidores Linux/VPS e estações locais: verifica **espaço em disco, ranking das maiores pastas em GB, status de serviços `systemd`** e exporta o relatório tanto para terminal formatado quanto em **JSON**.
 
 ## Recursos
 
@@ -11,6 +13,7 @@ Utilitário leve em Python (zero dependências externas) para monitoramento de s
 ## Como Executar
 
 ```bash
+python -m src.cli --serve   # Abre o Console Web em http://127.0.0.1:8027
 python -m src.cli --demo
 python -m src.cli --demo --json
 pytest -v
